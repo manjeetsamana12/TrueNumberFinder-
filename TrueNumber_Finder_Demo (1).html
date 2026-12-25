@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TrueNumber Finder - a simple public caller information and spam awareness demo.">
+<title>TrueNumber Finder | Check a Number</title>
+<style>
+:root{--navy:#10213b;--blue:#2563eb;--cyan:#22c3ee;--ink:#172033;--muted:#64748b;--bg:#f4f7fb;--line:#e4eaf2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#10213b,#174a83);color:#fff;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:.2px}.brand span{color:#67e8f9}
+nav a{color:#dbeafe;text-decoration:none;margin-left:20px;font-size:14px}
+main{max-width:1050px;margin:42px auto;padding:0 18px}
+.hero{text-align:center;padding:34px 15px 26px}.pill{display:inline-block;background:#e0f2fe;color:#075985;padding:7px 13px;border-radius:30px;font-size:12px;font-weight:700}
+h1{font-size:clamp(32px,5vw,48px);margin:16px 0 10px;color:var(--navy)}.sub{color:var(--muted);max-width:620px;margin:0 auto;line-height:1.6}
+.panel{max-width:690px;margin:25px auto;background:#fff;padding:25px;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 35px #10213b0d}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:9px}
+.searchrow{display:flex;gap:10px}
+input{min-width:0;flex:1;padding:15px 16px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+button{border:0;border-radius:12px;background:var(--blue);color:white;padding:0 22px;font-weight:700;font-size:15px;cursor:pointer}
+button:hover{background:#1d4ed8}.hint{font-size:12px;color:var(--muted);margin:10px 2px 0}
+#result{display:none;margin-top:18px;padding:16px;border-radius:13px;background:#eff6ff;border:1px solid #bfdbfe;line-height:1.55}
+.notice{font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;padding:12px 14px;border-radius:12px;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.ico{font-size:25px}.card h3{margin:10px 0 7px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+section h2{text-align:center;color:var(--navy);margin:38px 0 15px}
+.report{max-width:690px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.report input{width:100%;margin-bottom:12px}.report button{padding:13px 18px}
+footer{text-align:center;color:#94a3b8;padding:28px 15px;font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.searchrow{flex-direction:column}.searchrow button{padding:15px}nav a{margin:0 12px 0 0}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">☎ TrueNumber <span>Finder</span></div>
+  <nav><a href="#check">Check Number</a><a href="#features">Features</a><a href="#report">Report Spam</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <span class="pill">PUBLIC NUMBER AWARENESS</span>
+    <h1>Know the number.<br>Stay informed.</h1>
+    <p class="sub">A simple place to validate phone numbers and learn about public spam-safety information.</p>
+  </div>
+
+  <div class="panel" id="check">
+    <label for="phone">Enter an Indian mobile number</label>
+    <div class="searchrow">
+      <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="e.g. 9876543210" aria-label="10 digit mobile number">
+      <button onclick="checkNumber()">Check Number</button>
+    </div>
+    <p class="hint">Enter 10 digits. This demo does not access telecom records or private call logs.</p>
+    <div id="result" role="status"></div>
+    <div class="notice"><strong>Privacy:</strong> A phone number alone cannot reveal who someone called or who called them. Private call records require the account holder's lawful access or consent.</div>
+  </div>
+
+  <section id="features">
+    <h2>What you can do here</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">✓</div><h3>Number validation</h3><p>Check whether an entered number follows the basic 10-digit Indian mobile format.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Spam awareness</h3><p>Learn how to identify suspicious calls and report unwanted communication through official channels.</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>Privacy first</h3><p>No private call history, subscriber identity, live location, or personal records are exposed.</p></div>
+    </div>
+  </section>
+
+  <section id="report">
+    <h2>Report a suspected spam number</h2>
+    <div class="report">
+      <label for="spamnumber">Number (10 digits)</label>
+      <input id="spamnumber" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter number">
+      <label for="reason">What happened?</label>
+      <input id="reason" type="text" maxlength="120" placeholder="e.g. repeated sales calls">
+      <button onclick="reportSpam()">Preview Report</button>
+      <div id="reportresult" class="hint" aria-live="polite"></div>
+      <p class="hint">Demo only: this preview is not submitted or stored. For actual reporting in India, use your telecom provider or the official Sanchar Saathi / Chakshu facility.</p>
+    </div>
+  </section>
+</main>
+<footer>© 2026 TrueNumber Finder · Demo website · Respect privacy and use information responsibly.</footer>
+<script>
+function checkNumber(){
+ const v=document.getElementById('phone').value.replace(/\D/g,'');
+ const r=document.getElementById('result');r.style.display='block';
+ if(!/^[6-9]\d{9}$/.test(v)){r.textContent='Please enter a valid 10-digit Indian mobile number beginning with 6, 7, 8, or 9.';return;}
+ r.innerHTML='<strong>Format looks valid.</strong><br>Number: '+v+'<br><br><strong>Public caller details:</strong> Not available in this demo. No owner identity or call history has been searched.';
+}
+function reportSpam(){
+ const n=document.getElementById('spamnumber').value.replace(/\D/g,'');
+ const reason=document.getElementById('reason').value.trim();
+ const out=document.getElementById('reportresult');
+ if(!/^[6-9]\d{9}$/.test(n)){out.textContent='Please enter a valid 10-digit Indian mobile number.';return;}
+ if(!reason){out.textContent='Please add a short reason.';return;}
+ out.textContent='Report preview ready for '+n+'. Reason: '+reason+'. Nothing has been sent or saved.';
+}
+</script>
+</body>
+</html>
